@@ -10,7 +10,7 @@
 - When the client refuses an action, LazyPig no longer acts as if it had worked: no false message, and the window stays open.
 
 ### Checked
-- Outside the game only. Not yet tried in game.
+- Tried in game on 2026-12-31, no errors reported. Zul'Gurub rolls work in game; the other raids and the OctoWoW items are still to be confirmed.
 
 ## 2026-12-26 — 7.0.0, first version for OctoWoW Forever
 

@@ -4,7 +4,7 @@ Automatic loot rolls, quests, vendors, invitations and shortcuts, with the OctoW
 
 Target client: OctoWoW Forever (interface 16001).
 
-**Status:** checked in simulation only, not yet in game.
+**Status:** 7.0.1 tried in game on 2026-12-31, no errors reported. Zul'Gurub rolls work in game; the other raids and the OctoWoW items are still to be confirmed.
 
 ## How it works
 
