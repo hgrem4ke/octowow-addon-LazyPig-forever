@@ -46,7 +46,9 @@ end
 function LP:Call(name, ...)
 	local fn = _G[name]
 	if type(fn) ~= "function" or self.db.blocked[name] then return false end
-	return true, fn(...)
+	fn(...)
+	-- a refusal is announced during the call itself
+	return not self.db.blocked[name]
 end
 
 local function OnBlocked(addon, name)

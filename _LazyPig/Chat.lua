@@ -36,7 +36,7 @@ end
 -- Hides other players' choices and dice; never what somebody wins or receives in green or better, nor your own lines.
 function ns.HideLoot(text, db)
 	local you = text:find("You ") or text:find(UnitName("player"), 1, true)
-	local result = text:find(" won") or text:find("receive")
+	local result = text:find(" [Ww]on") or text:find("receive")
 	local quality = tonumber(text:match("|cnIQ(%d)")) or (text:find("1eff00") and 2) or (text:find("0070dd") and 3)
 		or (text:find("9d9d9d") and 0) or (text:find("ffffff") and 1)
 	if not you and not result and ((db.SPAM_UNCOMMON and quality == 2) or (db.SPAM_RARE and quality == 3)) then return true end

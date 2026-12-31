@@ -89,7 +89,10 @@ local function Roll(rollID, item, choice)
 	if choice == NEED and not item.canNeed then choice = GREED end
 	if choice == GREED and not item.canGreed then return false end
 	rolled[rollID] = true
-	if not LP:Call("RollOnLoot", rollID, choice) then return false end
+	if not LP:Call("RollOnLoot", rollID, choice) then
+		rolled[rollID] = nil
+		return false
+	end
 	if LP.db.ROLLMSG then LP:Print(WORD[choice] .. " on " .. item.link) end
 	return true
 end
@@ -114,8 +117,7 @@ end)
 -- "This item will bind to you": confirmed only for rolls made here.
 LP:On("CONFIRM_LOOT_ROLL", function(rollID, rollType)
 	if not rolled[rollID] then return end
-	LP:Call("ConfirmLootRoll", rollID, rollType)
-	LP:HidePopup("CONFIRM_LOOT_ROLL", rollID)
+	if LP:Call("ConfirmLootRoll", rollID, rollType) then LP:HidePopup("CONFIRM_LOOT_ROLL", rollID) end
 end)
 
 -- Ctrl+Alt: every green being rolled.

@@ -105,7 +105,7 @@ local GROUPS = {
 		Option("SBG", "Block shared quests"),
 	}},
 	{760, -34, "NPCs and travel", {
-		Option("GOSSIP", "Skip useless conversations", "When an NPC has a single choice. Hold Shift to read. In a raid, plain sentences are never chosen: they often start a boss."),
+		Option("GOSSIP", "Skip useless conversations", "When an NPC has a single choice. Hold Shift to read. In a dungeon or raid, plain sentences are never chosen: they often start an event or a boss."),
 		Option("QUEST", "Quests with Shift", "Hold Shift to take and hand in quests, and to repeat the same one. Alt accepts the quest on screen."),
 		Option("MERCHANT", "Alt at a vendor: sell greys, repair"),
 		Option("DISMOUNT", "Dismount when needed"),

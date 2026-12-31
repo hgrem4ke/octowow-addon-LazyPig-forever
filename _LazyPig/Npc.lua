@@ -14,7 +14,7 @@ local function BoundHere()
 end
 
 -- The only useful choice of the window, or nil when there is something to decide.
-function ns.PickGossip(options, boundHere, inRaid)
+function ns.PickGossip(options, boundHere, inInstance)
 	local pick, kind
 	for _, option in ipairs(options) do
 		local k = KIND[option.overrideIconID or option.icon] or "gossip"
@@ -26,8 +26,8 @@ function ns.PickGossip(options, boundHere, inRaid)
 			pick, kind = option, k
 		end
 	end
-	-- In a raid a plain sentence often starts a boss: leave it to the player.
-	if not pick or not AUTO[kind] or (inRaid and kind == "gossip") then return nil end
+	-- In a dungeon or raid a plain sentence often starts an event or a boss: leave it to the player.
+	if not pick or not AUTO[kind] or (inInstance and kind == "gossip") then return nil end
 	return pick, kind
 end
 
@@ -35,7 +35,7 @@ local chain = {at = 0, n = 0}
 local function AutoGossip()
 	if not LP.db.GOSSIP or IsShiftKeyDown() then return end
 	if C_GossipInfo.GetNumAvailableQuests() > 0 or C_GossipInfo.GetNumActiveQuests() > 0 then return end
-	local pick, kind = ns.PickGossip(C_GossipInfo.GetOptions(), BoundHere(), LP:InRaid())
+	local pick, kind = ns.PickGossip(C_GossipInfo.GetOptions(), BoundHere(), LP:InRaid() or LP:InDungeon())
 	if not pick then return end
 	-- a conversation that loops must not run forever
 	if GetTime() - chain.at > 5 then chain.at, chain.n = GetTime(), 0 end

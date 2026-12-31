@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-31 — 7.0.1
+
+### Changed
+- In 5-player dungeons, as in raids, plain NPC sentences are no longer chosen automatically.
+
+### Fixed
+- "Hide others' rolls" no longer hides the winner when the message says "Won:".
+- When the client refuses an action, LazyPig no longer acts as if it had worked: no false message, and the window stays open.
+
+### Checked
+- Outside the game only. Not yet tried in game.
+
 ## 2026-12-26 — 7.0.0, first version for OctoWoW Forever
 
 ### Added

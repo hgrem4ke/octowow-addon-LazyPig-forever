@@ -43,7 +43,7 @@ Invitations, summons, resurrections, duels, battleground release and exit, skipp
 - Already done by the client: right-clicking an item into the mail, a trade or the auction house, and splitting stacks.
 - Not included, because the client reserves them for a real click or probably does: joining and entering battlegrounds, posting and buying at the auction house, targeting the flag carrier.
 - Buffs are removed automatically only out of combat. In combat, use the "Remove Salvation" key binding.
-- In raids, plain NPC sentences are never chosen automatically: they often start a boss.
+- In dungeons and raids, plain NPC sentences are never chosen automatically: they often start an event or a boss.
 
 ## Installation
 

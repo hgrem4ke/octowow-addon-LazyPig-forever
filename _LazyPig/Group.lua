@@ -157,8 +157,7 @@ local function CheckBuffs()
 	local salvation = db.SALVA == 1 or (db.SALVA == 2 and Tanking(buffs))
 	for i, name in ipairs(buffs) do
 		if (salvation and SALVATION[name]) or (db.MANA and MANA[name]) then
-			LP:Call("CancelUnitBuff", "player", i, "HELPFUL")
-			LP:Notice("LazyPig: " .. name .. " removed")
+			if LP:Call("CancelUnitBuff", "player", i, "HELPFUL") then LP:Notice("LazyPig: " .. name .. " removed") end
 			return -- positions have changed; the aura event brings us back for the next one
 		end
 	end
